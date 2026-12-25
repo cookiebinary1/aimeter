@@ -202,6 +202,38 @@ renders as-is:
 `detail`, `resets_at` (RFC 3339), `resets_in`, `window`. A failed provider
 carries an `error` field instead of gauges.
 
+## macOS menu bar app
+
+The same dashboard behind a menu bar icon. The needle follows your most used
+quota; click it to see every panel.
+
+<img src="docs/menubar.png" alt="aimeter menu bar app with example data" width="400">
+
+1. Download [aimeter-macos.dmg](https://github.com/cookiebinary1/aimeter/releases/latest/download/aimeter-macos.dmg)
+   (Apple Silicon and Intel, macOS 14+).
+2. Open it and drag aimeter to Applications.
+3. Open aimeter. The app is not notarized by Apple, so macOS blocks the first
+   launch: go to System Settings > Privacy & Security and click **Open Anyway**.
+
+A SHA-256 checksum is published next to the DMG. The gear menu opens the admin
+screen or the TUI in a terminal and toggles launch at login. If the icon is
+missing, the menu bar is probably full: expand the hidden items or Cmd-drag the
+icon to the right.
+
+The app bundles its own `aimeter` binary and renders its `-json` output, so
+providers, credentials and ordering are shared with the CLI. Apps started from
+Finder do not see variables exported in your shell profile: keep keys in
+`credentials.json` or the Keychain.
+
+To build it yourself you need Go and Xcode or its command line tools:
+
+```sh
+macos/build.sh install    # build, copy to /Applications and start
+macos/build.sh dmg        # universal macos/build/aimeter-macos.dmg
+```
+
+`GO_TAGS=omp` includes OMP credential discovery.
+
 ## Configuration
 
 No credentials live inside the app. Each provider resolves through a chain of
@@ -519,6 +551,7 @@ group- or world-readable.
 ├── output.go               # -plain and -json renderers
 ├── install.sh              # checksum-verified macOS/Linux release installer
 ├── tests/test_install.py   # offline installer regression tests
+├── macos/                  # SwiftUI menu bar app (renders -json)
 ├── *_test.go               # resolver, custom, output and layout tests
 ├── go.mod
 ├── go.sum

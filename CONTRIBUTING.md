@@ -29,6 +29,9 @@ checks the shell installer with `sh -n install.sh` and
 `python3 tests/test_install.py`. Installer tests use local fixtures and make
 no network requests.
 
+For changes in `macos/`, also run `swift test --package-path macos` and
+`macos/build.sh`.
+
 ## Conventions
 
 - Code comments and all user-facing strings are **English**.

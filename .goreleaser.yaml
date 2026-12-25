@@ -68,3 +68,6 @@ release:
     # or, on macOS / Linux without Homebrew or Go:
     curl -fsSL https://raw.githubusercontent.com/cookiebinary1/aimeter/main/install.sh | sh
     ```
+
+    macOS menu bar app: download `aimeter-macos.dmg` below. It is not notarized;
+    see the README for the first launch.

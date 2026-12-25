@@ -50,6 +50,19 @@ jobs:
       - name: build (omp build tag)
         run: go build -tags omp .
 
+  macos-app:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: true
+      - name: test
+        run: swift test --package-path macos
+      - name: build
+        run: macos/build.sh dmg
+
   cross-build:
     runs-on: ubuntu-latest
     steps:

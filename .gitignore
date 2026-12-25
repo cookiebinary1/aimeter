@@ -33,3 +33,6 @@ build/
 
 # GoReleaser output
 dist/
+
+# Swift package (macos/)
+.build/

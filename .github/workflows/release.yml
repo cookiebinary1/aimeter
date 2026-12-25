@@ -38,3 +38,21 @@ jobs:
           fi
         env:
           HOMEBREW_TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+
+  macos-app:
+    needs: goreleaser
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: true
+      - name: build universal DMG
+        run: macos/build.sh dmg
+      - name: attach to release
+        run: gh release upload "$GITHUB_REF_NAME" macos/build/aimeter-macos.dmg macos/build/aimeter-macos.dmg.sha256 --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}
