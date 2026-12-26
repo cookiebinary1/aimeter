@@ -44,7 +44,7 @@ struct DashboardView: View {
     }
 
     private var placeholder: some View {
-        Text(store.updated == nil ? "Loading…" : "No services configured. Choose Manage services in the gear menu.")
+        Text(store.updated == nil ? "Loading…" : "No services configured. Open Settings in the gear menu.")
             .foregroundStyle(.secondary)
             .multilineTextAlignment(.center)
             .padding(30)
@@ -104,11 +104,16 @@ private struct HeightKey: PreferenceKey {
 }
 
 private struct OptionsMenu: View {
+    @Environment(\.openWindow) private var openWindow
     @State private var launchAtLogin = SMAppService.mainApp.status == .enabled
 
     var body: some View {
         Menu {
-            Button("Manage services…") { openInTerminal("-admin") }
+            Button("Settings…") {
+                openWindow(id: "settings")
+                NSApp.activate(ignoringOtherApps: true)
+            }
+            .keyboardShortcut(",", modifiers: .command)
             Button("Open terminal dashboard") { openInTerminal("") }
             Divider()
             Toggle("Launch at login", isOn: Binding(get: { launchAtLogin }, set: setLaunchAtLogin))

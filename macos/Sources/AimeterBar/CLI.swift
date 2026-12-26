@@ -15,7 +15,16 @@ enum CLI {
     static func fetch() async throws -> [Panel] {
         try await withCheckedThrowingContinuation { continuation in
             DispatchQueue.global(qos: .utility).async {
-                continuation.resume(with: Result { try run() })
+                continuation.resume(with: Result { try Panel.decodeList(try run(arguments: ["-json"])) })
+            }
+        }
+    }
+
+    static func fetchCredSources() async -> [String: String] {
+        await withCheckedContinuation { continuation in
+            DispatchQueue.global(qos: .utility).async {
+                let text = (try? String(data: run(arguments: ["-show-creds"]), encoding: .utf8)) ?? ""
+                continuation.resume(returning: parseCredSources(text))
             }
         }
     }
@@ -29,10 +38,10 @@ enum CLI {
         return url
     }
 
-    private static func run() throws -> [Panel] {
+    private static func run(arguments: [String]) throws -> Data {
         let process = Process()
         process.executableURL = executable
-        process.arguments = ["-json"]
+        process.arguments = arguments
         var env = ProcessInfo.processInfo.environment
         // Apps started by Finder get a bare PATH; the Alibaba provider needs `bl`.
         env["PATH"] = [
@@ -58,6 +67,6 @@ enum CLI {
         guard process.terminationStatus == 0 else {
             throw CLIError(message: "aimeter exited with code \(process.terminationStatus)")
         }
-        return try Panel.decodeList(data)
+        return data
     }
 }
